@@ -12,7 +12,9 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
 body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}
-.w{max-width:820px;margin:0 auto;padding:28px 20px 40px}
+.w{max-width:1160px;margin:0 auto;padding:28px 24px 40px}
+.iki{display:grid;grid-template-columns:25% minmax(0,1fr);gap:36px;align-items:start;margin-top:18px}
+main>:first-child{margin-top:0}
 a{color:var(--ac)}
 .top{font-size:.9rem;text-decoration:none}
 .hd{display:flex;gap:18px;align-items:center;margin:22px 0 14px}
@@ -31,8 +33,15 @@ figcaption{color:var(--mut);font-size:.85rem;margin-top:6px}
 .k{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin:14px 0}
 .u{background:var(--wr);border:1px solid var(--wrb);border-radius:12px;padding:14px 18px;margin:14px 0}
 .k p:first-child,.u p:first-child{margin-top:0}.k p:last-child,.u p:last-child{margin-bottom:0}
-nav ol{columns:2;column-gap:32px;margin:6px 0 0}
-nav a{text-decoration:none}
+nav{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;font-size:.93rem}
+nav.k{margin:0;padding:14px 10px}
+nav b{display:block;padding:0 10px 6px}
+nav ol{list-style:none;margin:0;padding:0}
+nav ol ol{padding-left:14px}
+nav li{margin:0}
+nav a{display:block;padding:5px 10px;border-radius:8px;color:var(--tx);text-decoration:none;line-height:1.35}
+nav a:hover{background:var(--ac2)}
+nav a.a{background:var(--ac2);color:var(--ac);font-weight:600}
 .t{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;background:var(--card);margin:14px 0}
 table{border-collapse:collapse;width:100%;font-size:.93rem}
 th,td{text-align:left;padding:9px 14px;border-top:1px solid var(--bd);vertical-align:top}
@@ -42,7 +51,8 @@ code{background:var(--ac2);padding:1px 6px;border-radius:6px;font-size:.92em;ove
 details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:11px 18px;margin:8px 0}
 summary{font-weight:600;cursor:pointer}
 footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
-@media (max-width:600px){nav ol{columns:1}h1{font-size:1.6rem}.hd img{width:64px;height:64px}}
+@media (max-width:820px){.w{padding:22px 18px 40px}.iki{display:block}nav{position:static;max-height:none}nav.k{margin:0 0 22px}}
+@media (max-width:600px){h1{font-size:1.6rem}.hd img{width:64px;height:64px}}
 </style>
 </head>
 <body>
@@ -51,11 +61,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 
 <div class="hd"><img src="logo.png" alt="WinToSel logosu"><div><h1>WinToSel</h1><p>BIOS'la uğraşmadan, birkaç tıkla format ve Windows kurulumu</p></div></div>
 
-<p>WinToSel, açık olan Windows'un içinden bilgisayara format atıp Windows 10 veya 11 kurar. Programı açar, Windows'u ve diski seçer, başlatırsınız. Bilgisayar yeniden başlar ve gerisini kendisi yapar, masaüstü hazır gelir.</p>
-<p><b>Bilgisayarın başındayken de uzaktan da kullanılır.</b> Önyüklenebilir USB hazırlamak, açılışta tuş kovalamak, BIOS'tan USB seçmek yok.</p>
-
-<div class="u"><p><b>Test aşamasında.</b> Program henüz deneniyor, bu yüzden indirme bağlantısı yok. Denemeler bitince buraya eklenecek. Bu sayfa programın nasıl çalışmak üzere tasarlandığını anlatır.</p></div>
-
+<div class="iki">
 <nav class="k" aria-label="İçindekiler"><b>İçindekiler</b>
 <ol>
 <li><a href="#ne-ise-yarar">Ne işe yarar?</a></li>
@@ -63,7 +69,14 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <li><a href="#gerekenler">Neler gerekir?</a></li>
 <li><a href="#once">Başlamadan önce</a></li>
 <li><a href="#iso">ISO indirme</a></li>
-<li><a href="#adimlar">Adım adım format</a></li>
+<li><a href="#adimlar">Adım adım format</a>
+<ol>
+<li><a href="#adim1">1. Windows'u seçin</a></li>
+<li><a href="#adim2">2. Diski seçin</a></li>
+<li><a href="#adim3">3. Aktarılacakları seçin</a></li>
+<li><a href="#adim4">4. Son kontrol</a></li>
+<li><a href="#adim5">5. Hazırlayın ve başlatın</a></li>
+</ol></li>
 <li><a href="#rst">M.2 diskler ve Intel RST / VMD</a></li>
 <li><a href="#dene">"Dene" düğmesi</a></li>
 <li><a href="#sirasinda">Kurulum sırasında ne olur?</a></li>
@@ -74,6 +87,13 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <li><a href="#kodlar">Hata kodları</a></li>
 <li><a href="#sorular">Sık sorulanlar</a></li>
 </ol></nav>
+<main>
+<p>WinToSel, açık olan Windows'un içinden bilgisayara format atıp Windows 10 veya 11 kurar. Programı açar, Windows'u ve diski seçer, başlatırsınız. Bilgisayar yeniden başlar ve gerisini kendisi yapar, masaüstü hazır gelir.</p>
+<p><b>Bilgisayarın başındayken de uzaktan da kullanılır.</b> Önyüklenebilir USB hazırlamak, açılışta tuş kovalamak, BIOS'tan USB seçmek yok.</p>
+
+<div class="u"><p><b>Test aşamasında.</b> Program henüz deneniyor, bu yüzden indirme bağlantısı yok. Denemeler bitince buraya eklenecek. Bu sayfa programın nasıl çalışmak üzere tasarlandığını anlatır.</p></div>
+
+
 
 <h2 id="ne-ise-yarar">Ne işe yarar?</h2>
 <p>Normalde format için kurulum USB'si hazırlar, BIOS'a girip USB'den açılış seçer, bölümleri silip kurulum sorularını cevaplar, sonra sürücü ararsınız. WinToSel bunların yerine Windows'un içinden birkaç seçim yaptırır.</p>
@@ -152,13 +172,13 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 
 <h2 id="adimlar">Adım adım format</h2>
 
-<h3>1. Windows'u seçin</h3>
+<h3 id="adim1">1. Windows'u seçin</h3>
 <p><b>Format At</b>'a, sonra <b>Dosya seç...</b>'e basın. Dosyanın içindeki bütün Windows'lar listelenir, kuracağınızı işaretleyin. Aynı dosyada hem Windows 10 hem 11 varsa ikisi de görünür.</p>
 <figure><img src="adim1.webp" width="760" height="480" loading="lazy" alt="1. adım: install.wim içindeki Windows 10 Pro ve Windows 11 Pro listesi"></figure>
 <div class="k"><p><b>Flash'tan kurulum:</b> <code>install.wim</code> flash'taysa kopyalanmaz, oradan kurulur. Zaman kazandırır ama flash, kurulum bitene kadar takılı kalmalıdır. Flash'taki bir ISO ise böyle kullanılamaz, içindeki Windows dosyası önce bilgisayara çıkarılır.</p>
 <p><b>NAS'tan kurulum:</b> Dosyalar format başlamadan bilgisayara kopyalanır, kurulum sırasında ağa ihtiyaç olmaz. Seçim penceresinde ağ sürücünüz görünmezse dosya adı kutusuna <code>\\sunucu\klasör</code> biçiminde yazın.</p></div>
 
-<h3>2. Diski seçin</h3>
+<h3 id="adim2">2. Diski seçin</h3>
 <p>Solda formatlanacak Windows'u, sağda kurulum dosyalarının duracağı yeri seçin. Program uygun olanı kendisi işaretler, çoğu zaman bakıp geçmeniz yeter:</p>
 <div class="t"><table>
 <tr><th>Durum</th><th>Hazır seçili gelen</th></tr>
@@ -179,7 +199,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <p><code>EFI | C | Yeni bölüm | Recovery</code></p>
 <p>Böylece işiniz bitince yeni bölümü silip C'yi genişletebilirsiniz, Recovery araya girmez.</p>
 
-<h3>3. Aktarılacakları seçin</h3>
+<h3 id="adim3">3. Aktarılacakları seçin</h3>
 <ul>
 <li><b>Sürücüler:</b> Bu bilgisayara sonradan kurulan sürücüler yeni Windows'a taşınır. Disk sürücüsü bu anahtar kapalı olsa da taşınır (<a href="#rst">RST / VMD</a>).</li>
 <li><b>Wi-Fi ayarları:</b> Kayıtlı ağlar şifreleriyle taşınır.</li>
@@ -189,7 +209,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 </ul>
 <figure><img src="adim3.webp" width="760" height="480" loading="lazy" alt="3. adım: sürücü, Wi-Fi ve uzaktan destek anahtarları açık"></figure>
 
-<h3>4. Son kontrol</h3>
+<h3 id="adim4">4. Son kontrol</h3>
 <p>Program BitLocker'ı, boş alanı, belleği, işlemciyi, açılış bölümünü ve şarjı kontrol eder. Şunları bulursa ayrıca uyarır:</p>
 <ul>
 <li>Silinecek kişisel dosyalar ve boyutları</li>
@@ -207,7 +227,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 </ul>
 <figure><img src="adim4.webp" width="760" height="480" loading="lazy" alt="4. adım: BitLocker açık olduğu için engel gösteren kontrol listesi"><figcaption>Bu örnekte BitLocker açık olduğu için "Hazırla" düğmesi kapalı. "BitLocker'ı kapat"a basıp bitmesini bekleyin, sonra "Yenile"ye basın.</figcaption></figure>
 
-<h3>5. Hazırlayın ve başlatın</h3>
+<h3 id="adim5">5. Hazırlayın ve başlatın</h3>
 <p><b>Hazırla</b>'ya basınca dosyalar kopyalanır ve kurulum ortamı oluşturulur. Bu aşamada hiçbir şey silinmez, istediğiniz an iptal edebilirsiniz.</p>
 <figure><img src="adim5.webp" width="760" height="480" loading="lazy" alt="5. adım: hazırlık tamamlandı, henüz hiçbir şey silinmedi"></figure>
 <p>Bitince iki düğme çıkar: <b>Dene (formatlamaz)</b> ve <b>Formatla ve kur</b>.</p>
@@ -322,7 +342,16 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <details><summary>İlk açılışta şifre sorarsa?</summary><p>Hazır ayarda ilk oturum geçici bir şifreyle açılır ve şifre hemen silinir. Normalde görmezsiniz. Yine de sorarsa <code>WinToSel1</code> yazın.</p></details>
 <details><summary>Siyah tema var mı?</summary><p>Var. <b>Tema</b> menüsünden Beyaz veya Siyah seçilir, seçiminiz hatırlanır.</p><figure><img src="koyu.webp" width="760" height="480" loading="lazy" alt="WinToSel siyah tema"></figure></details>
 
+</main>
+</div>
+
 <footer>Hazırlayan: Önsel Özden · <a href="../">Tüm programlar</a> · <a href="https://github.com/onselozden">GitHub</a></footer>
 </div>
+<script>
+// Okunan bölümün başlığını solda işaretler
+(function(){var l=[].slice.call(document.querySelectorAll('nav a')),h=l.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))}),son=null;
+function bak(){var i,s=0;for(i=0;i<h.length;i++)if(h[i]&&h[i].getBoundingClientRect().top<140)s=i;if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)s=h.length-1;if(l[s]===son)return;if(son)son.classList.remove('a');son=l[s];son.classList.add('a');var n=document.querySelector('nav');if(n.scrollHeight>n.clientHeight)n.scrollTop=son.offsetTop-n.clientHeight/2}
+addEventListener('scroll',bak,{passive:true});addEventListener('resize',bak);bak()})();
+</script>
 </body>
 </html>
