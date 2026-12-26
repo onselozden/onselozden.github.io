@@ -165,13 +165,22 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <ul>
 <li><b>Sürücüler:</b> Bu bilgisayara sonradan kurulan sürücüler yeni Windows'a taşınır. Disk sürücüsü bu anahtar kapalı olsa da taşınır (<a href="#rst">RST / VMD</a>).</li>
 <li><b>Wi-Fi ayarları:</b> Kayıtlı ağlar şifreleriyle taşınır.</li>
-<li><b>Dosbil Uzaktan Destek:</b> Masaüstü açılınca internetten indirilip kurulur.</li>
+<li><b>Dosbil Uzaktan Destek:</b> Hazırlık sırasında internetten indirilir, masaüstü açılınca kurulur.</li>
+<li><b>Servis programları:</b> FS Kurulum ve Kullanıcı Yedek, yeni masaüstündeki <code>Araclar</code> klasörüne konur.</li>
 <li><b>Kurulum ayarları (XML):</b> Hazır ayarı ya da kendi dosyanızı kullanabilirsiniz.</li>
 </ul>
 <figure><img src="adim3.webp" width="892" height="617" loading="lazy" alt="3. adım: sürücü, Wi-Fi ve uzaktan destek anahtarları açık"></figure>
 
 <h3>4. Son kontrol</h3>
-<p>Program BitLocker'ı, boş alanı, belleği, işlemciyi, açılış bölümünü ve şarjı kontrol eder.</p>
+<p>Program BitLocker'ı, boş alanı, belleği, işlemciyi, açılış bölümünü ve şarjı kontrol eder. Şunları bulursa ayrıca uyarır:</p>
+<ul>
+<li>Silinecek kişisel dosyalar ve boyutları</li>
+<li>Kurulu veritabanı (muhasebe programı olabilir)</li>
+<li>Etki alanı (domain) üyeliği</li>
+<li>Lisansı tutmayan sürüm, örneğin Home yerine Pro</li>
+<li>Arıza bildiren disk</li>
+<li>Sabit IP (yeni Windows'a aktarılır)</li>
+</ul>
 <ul>
 <li><b>Yeşil:</b> Uygun.</li>
 <li><b>Turuncu:</b> Devam edebilirsiniz ama okuyun.</li>
@@ -218,14 +227,16 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 
 <h2 id="sonrasi">Format bittikten sonra</h2>
 <ol>
-<li>Windows ilk açılış ayarlarını yapar ve şifresiz "user" kullanıcısıyla masaüstüne düşer.</li>
+<li>Windows ilk açılış ayarlarını yapar ve şifresiz "user" kullanıcısıyla, düğmeye basmadan masaüstüne düşer.</li>
 <li>Wi-Fi ağları eklenir. Kablolu bağlantı varsa zaten çalışır.</li>
-<li>Dosbil Uzaktan Destek indirilip kurulur ve açılır. Bu sırada sağ altta küçük bir "Kurulum devam ediyor" penceresi görünür, masaüstünü kullanabilirsiniz.</li>
+<li>Eski Windows'ta sabit IP varsa aynı ağ kartına yeniden verilir.</li>
+<li>FS Kurulum ve Kullanıcı Yedek, masaüstündeki <code>Araclar</code> klasörüne konur.</li>
+<li>Dosbil Uzaktan Destek kurulur ve açılır. Bu sırada sağ altta küçük bir "Kurulum devam ediyor" penceresi görünür, masaüstünü kullanabilirsiniz.</li>
 <li>Kurulumda kullanılan <code>WinToSel</code> klasörü ve kayıtlı şifre içeren dosyalar silinir.</li>
 </ol>
 <div class="k"><p><b>Açılan bölüm silinmez.</b> Program, içinde yedek olabileceği için yeni bölümü kendiliğinden kaldırmaz. Yedekleri geri yükledikten sonra kaldırmak isterseniz:</p>
 <ol><li>Başlat'a sağ tıklayıp <b>Disk Yönetimi</b>'ni açın.</li><li>Yeni bölüme sağ tıklayıp <b>Birimi Sil</b> deyin. İçindeki her şey silinir.</li><li>C'ye sağ tıklayıp <b>Birimi Genişlet</b> deyin.</li></ol></div>
-<p>Bundan sonra programları kurmaya geçebilirsiniz. Uzaktaysanız arayıp ID'yi alır, tekrar bağlanırsınız. Başındaysanız ve uzaktan destek istemiyorsanız 3. adımda kapatabilirsiniz. İnternet 2 dakika içinde gelmezse beklenmez, uzaktan destek sonraki açılışta yeniden denenir.</p>
+<p>Bundan sonra programları kurmaya geçebilirsiniz. Uzaktaysanız arayıp ID'yi alır, tekrar bağlanırsınız. Başındaysanız ve uzaktan destek istemiyorsanız 3. adımda kapatabilirsiniz. Hazırlıkta indirilemediyse ve internet 2 dakika içinde gelmezse beklenmez, uzaktan destek sonraki açılışta yeniden denenir.</p>
 
 <h2 id="guvenlik">Bir şey ters giderse</h2>
 <div class="t"><table>
@@ -233,7 +244,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <tr><td>Kurulum ortamı açılmazsa</td><td>Açılış kaydı tek seferliktir. Bilgisayar kapatılıp açılınca eski Windows gelir, hiçbir şey silinmemiştir.</td></tr>
 <tr><td>Disk veya dosya bulunamazsa</td><td>Format başlamaz, 20 saniye sonra eski Windows'a dönülür.</td></tr>
 <tr><td>Format sırasında elektrik kesilirse</td><td>Bilgisayar açılınca kurulum baştan başlar, kimsenin tuşa basması gerekmez.</td></tr>
-<tr><td>Formattan sonra kurulum tamamlanamazsa</td><td>Ekranda büyük bir hata kodu kalır. Bilgisayarın başındaki kişi kodu size okur. Bu durumda yerinde müdahale gerekebilir.</td></tr>
+<tr><td>Formattan sonra kurulum tamamlanamazsa</td><td>Ekranda büyük bir hata kodu kalır. Ekran "kapatıp açın" diyorsa kapatıp açmak kurulumu yeniden dener (toplam 3 deneme). Olmazsa bilgisayarın başındaki kişi kodu size okur. Bu durumda yerinde müdahale gerekebilir.</td></tr>
 </table></div>
 <p>Elektrik kesintisinde kendiliğinden devam etme, açılış dosyaları Windows bölümünün içinde olan bazı eski Legacy bilgisayarlarda çalışmaz. Program bunu son kontrolde turuncu uyarıyla söyler.</p>
 
