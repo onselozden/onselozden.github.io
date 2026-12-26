@@ -21,6 +21,7 @@ h1{margin:0;font-size:2rem;letter-spacing:-.02em;line-height:1.2}
 .hd p{margin:4px 0 0;color:var(--mut)}
 h2{font-size:1.35rem;letter-spacing:-.01em;margin:44px 0 10px;line-height:1.3}
 h3{font-size:1.05rem;margin:28px 0 6px}
+h4{font-size:.98rem;margin:20px 0 4px}
 p{margin:8px 0}
 ul,ol{padding-left:22px;margin:8px 0}
 li{margin:5px 0}
@@ -111,7 +112,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <tr><th>Kurulacak Windows</th><td>64 bit Windows 10 veya 11</td></tr>
 <tr><th>İşlemci</th><td>64 bit. Windows 11 24H2 ve sonrası çok eski işlemcilerde açılmaz, program bunu kontrol eder.</td></tr>
 <tr><th>Bellek</th><td>En az 2 GB, önerilen 4 GB</td></tr>
-<tr><th>Boş alan</th><td>C'den başka bir bölüm ya da flash. Yoksa program C'yi küçültüp 20 GB'lık bir bölüm açar, bunun için C'de en az 24 GB boş yer gerekir.</td></tr>
+<tr><th>Boş alan</th><td>C'den başka bir bölüm ya da flash. Yoksa program C'yi küçültüp yeni bölüm açar. Boyutu siz seçersiniz, en az 20 GB. C'de seçtiğiniz boyuttan 4 GB fazla boş yer olmalı.</td></tr>
 <tr><th>Açılış türü</th><td>UEFI veya Legacy. Hangisiyse öyle kurulur, BIOS ayarı değiştirilmez.</td></tr>
 </table></div>
 
@@ -130,11 +131,11 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <ol>
 <li>Ana ekranda <b>ISO İndir</b>'e basın.</li>
 <li><b>Windows 11</b> veya <b>Windows 10</b>'u seçin.</li>
-<li>Kayıt yerini seçin. C'den başka bölüm yoksa <b>D oluştur (20 GB)</b> düğmesi çıkar. Buna basınca C küçültülür ve yeni bölüm açılır, dosyalarınız silinmez.</li>
+<li>Kayıt yerini seçin. C'den başka bölüm yoksa <b>Yeni bölüm boyutu</b> ve <b>D oluştur</b> düğmesi çıkar. Boyutu ayarlayıp basın: C küçültülür, yeni bölüm açılır, dosyalarınız silinmez.</li>
 <li><b>İndir</b>'e basın. İnternet koparsa kaldığı yerden devam eder.</li>
 <li>Bitince "Kuruluma geçilsin mi?" diye sorar. <b>Evet</b> derseniz ISO seçilmiş olarak format ekranı açılır.</li>
 </ol>
-<figure><img src="iso-indir.webp" width="892" height="617" loading="lazy" alt="ISO indirme ekranı, Windows 11 seçili, D oluştur düğmesi görünüyor"><figcaption>Bilgisayarda D yoksa buradan oluşturulur.</figcaption></figure>
+<figure><img src="iso-indir.webp" width="892" height="617" loading="lazy" alt="ISO indirme ekranı, Windows 11 seçili, D oluştur düğmesi görünüyor"><figcaption>Bilgisayarda D yoksa buradan, istediğiniz boyutta oluşturulur.</figcaption></figure>
 <p>Microsoft bu tür indirmeleri zaman zaman engeller. Hata alırsanız biraz sonra tekrar deneyin ya da ISO'yu başka yoldan indirip elle seçin.</p>
 
 <h2 id="adimlar">Adım adım format</h2>
@@ -149,17 +150,22 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <p>Üstte formatlanacak Windows'u, altta kurulum dosyalarının duracağı yeri seçin.</p>
 <ul>
 <li><b>D veya başka bir bölüm varsa</b> onu seçin. İçindekilere dokunulmaz, sadece <code>WinToSel</code> klasörü açılır.</li>
-<li><b>Yoksa</b> "C bölümünü küçült, 20 GB yeni bölüm aç"ı seçin.</li>
+<li><b>Yoksa</b> "C bölümünü küçült, yeni bölüm aç"ı seçin ve boyutunu − / + ile ayarlayın.</li>
 </ul>
 <figure><img src="adim2.webp" width="892" height="617" loading="lazy" alt="2. adım: formatlanacak C bölümü ve dosyaların duracağı D bölümü seçili"></figure>
 <p>Yalnızca üstte seçtiğiniz bölüm formatlanır. EFI, kurtarma bölümü, D ve diğer diskler yerinde kalır.</p>
+<div class="k"><p><b>Yedeği de aynı yere koyabilirsiniz.</b> Boyutu büyütün (örneğin 50 GB), bölümü açın ve format öncesi yedekleri bu bölüme kopyalayın. Format sırasında bu bölüme dokunulmaz, yedekler yerinde kalır. Aynı diskte oldukları için disk arızasına karşı korumaz; önemli verinin bir kopyasını başka diske de alın.</p></div>
+<figure><img src="adim2-yeni.webp" width="892" height="617" loading="lazy" alt="C bölümünü küçültüp 50 GB yeni bölüm açma seçeneği ve boyut ayarı"></figure>
+<h4 id="recovery">Yeni bölüm diskin neresine açılır?</h4>
+<p>Çoğu bilgisayarda C'nin arkasında bir kurtarma (Recovery) bölümü vardır. Yeni bölüm bunun arkasına değil, <b>C'nin hemen arkasına</b> açılır:</p>
+<p><code>EFI | C | Yeni bölüm | Recovery</code></p>
+<p>Böylece işiniz bitince yeni bölümü silip C'yi genişletebilirsiniz, Recovery araya girmez.</p>
 
 <h3>3. Aktarılacakları seçin</h3>
 <ul>
 <li><b>Sürücüler:</b> Bu bilgisayara sonradan kurulan sürücüler yeni Windows'a taşınır. Disk sürücüsü bu anahtar kapalı olsa da taşınır (<a href="#rst">RST / VMD</a>).</li>
 <li><b>Wi-Fi ayarları:</b> Kayıtlı ağlar şifreleriyle taşınır.</li>
 <li><b>Dosbil Uzaktan Destek:</b> Masaüstü açılınca internetten indirilip kurulur.</li>
-<li><b>Geçici bölümü sonra sil:</b> Program 20 GB'lık bölüm açtıysa, iş bitince silinip C'ye eklenir.</li>
 <li><b>Kurulum ayarları (XML):</b> Hazır ayarı ya da kendi dosyanızı kullanabilirsiniz.</li>
 </ul>
 <figure><img src="adim3.webp" width="892" height="617" loading="lazy" alt="3. adım: sürücü, Wi-Fi ve uzaktan destek anahtarları açık"></figure>
@@ -215,8 +221,10 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <li>Windows ilk açılış ayarlarını yapar ve şifresiz "user" kullanıcısıyla masaüstüne düşer.</li>
 <li>Wi-Fi ağları eklenir. Kablolu bağlantı varsa zaten çalışır.</li>
 <li>Dosbil Uzaktan Destek indirilip kurulur ve açılır. İnternet hemen gelmezse beklenir ve tekrar denenir.</li>
-<li>Kurulumda kullanılan geçici dosyalar ve kayıtlı şifre içeren dosyalar silinir.</li>
+<li>Kurulumda kullanılan <code>WinToSel</code> klasörü ve kayıtlı şifre içeren dosyalar silinir.</li>
 </ol>
+<div class="k"><p><b>Açılan bölüm silinmez.</b> Program, içinde yedek olabileceği için yeni bölümü kendiliğinden kaldırmaz. Yedekleri geri yükledikten sonra kaldırmak isterseniz:</p>
+<ol><li>Başlat'a sağ tıklayıp <b>Disk Yönetimi</b>'ni açın.</li><li>Yeni bölüme sağ tıklayıp <b>Birimi Sil</b> deyin. İçindeki her şey silinir.</li><li>C'ye sağ tıklayıp <b>Birimi Genişlet</b> deyin.</li></ol></div>
 <p>Bundan sonra programları kurmaya geçebilirsiniz. Uzaktaysanız arayıp ID'yi alır, tekrar bağlanırsınız. Başındaysanız ve uzaktan destek istemiyorsanız 3. adımda kapatabilirsiniz. İnternet hiç gelmezse ekranda "ağ kablosunu takın veya Wi-Fi'a bağlanın" yazar.</p>
 
 <h2 id="guvenlik">Bir şey ters giderse</h2>
