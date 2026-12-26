@@ -85,7 +85,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <li><b>Soru sormaz:</b> Dil, kullanıcı ve ayarlar hazır gelir, doğrudan masaüstü açılır.</li>
 <li><b>Yarıda kalmaz:</b> Kurulum sırasında elektrik kesilirse, bilgisayar açılınca kurulum yeniden başlar.</li>
 </ul>
-<figure><img src="ana.webp" width="892" height="617" alt="WinToSel ana ekranı: Format At, ISO İndir ve disk sağlığı bölümü"><figcaption>Ana ekran. Ekran görüntülerindeki diskler örnektir.</figcaption></figure>
+<figure><img src="ana.webp" width="760" height="480" alt="WinToSel ana ekranı: Format At, ISO İndir ve disk sağlığı bölümü"><figcaption>Ana ekran. Ekran görüntülerindeki diskler örnektir.</figcaption></figure>
 <p>Sağdaki <b>Disk sağlığı</b> bölümü, bilgisayardaki disklerin SMART sonucunu gösterir:</p>
 <ul>
 <li><b>Geçti:</b> Disk arıza bildirmiyor.</li>
@@ -142,14 +142,14 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <li><b>İndir</b>'e basın. İnternet koparsa kaldığı yerden devam eder.</li>
 <li>Bitince "Kuruluma geçilsin mi?" diye sorar. <b>Evet</b> derseniz ISO seçilmiş olarak format ekranı açılır.</li>
 </ol>
-<figure><img src="iso-indir.webp" width="892" height="617" loading="lazy" alt="ISO indirme ekranı, Windows 11 seçili, D oluştur düğmesi görünüyor"><figcaption>Bilgisayarda D yoksa buradan, istediğiniz boyutta oluşturulur.</figcaption></figure>
+<figure><img src="iso-indir.webp" width="760" height="480" loading="lazy" alt="ISO indirme ekranı, Windows 11 seçili, D oluştur düğmesi görünüyor"><figcaption>Bilgisayarda D yoksa buradan, istediğiniz boyutta oluşturulur.</figcaption></figure>
 <p>Microsoft bu tür indirmeleri zaman zaman engeller. Hata alırsanız biraz sonra tekrar deneyin ya da ISO'yu başka yoldan indirip elle seçin.</p>
 
 <h2 id="adimlar">Adım adım format</h2>
 
 <h3>1. Windows'u seçin</h3>
 <p><b>Format At</b>'a, sonra <b>Dosya seç...</b>'e basın. Dosyanın içindeki bütün Windows'lar listelenir, kuracağınızı işaretleyin. Aynı dosyada hem Windows 10 hem 11 varsa ikisi de görünür.</p>
-<figure><img src="adim1.webp" width="892" height="617" loading="lazy" alt="1. adım: install.wim içindeki Windows 10 Pro ve Windows 11 Pro listesi"></figure>
+<figure><img src="adim1.webp" width="760" height="480" loading="lazy" alt="1. adım: install.wim içindeki Windows 10 Pro ve Windows 11 Pro listesi"></figure>
 <div class="k"><p><b>Flash'tan kurulum:</b> <code>install.wim</code> flash'taysa kopyalanmaz, oradan kurulur. Zaman kazandırır ama flash, kurulum bitene kadar takılı kalmalıdır.</p>
 <p><b>NAS'tan kurulum:</b> Dosyalar format başlamadan bilgisayara kopyalanır, kurulum sırasında ağa ihtiyaç olmaz. Seçim penceresinde ağ sürücünüz görünmezse dosya adı kutusuna <code>\\sunucu\klasör</code> biçiminde yazın.</p></div>
 
@@ -159,10 +159,10 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <li><b>D veya başka bir bölüm varsa</b> onu seçin. İçindekilere dokunulmaz, sadece <code>WinToSel</code> klasörü açılır.</li>
 <li><b>Yoksa</b> "C bölümünü küçült, yeni bölüm aç"ı seçin ve boyutunu − / + ile ayarlayın.</li>
 </ul>
-<figure><img src="adim2.webp" width="892" height="617" loading="lazy" alt="2. adım: formatlanacak C bölümü ve dosyaların duracağı D bölümü seçili"></figure>
+<figure><img src="adim2.webp" width="760" height="480" loading="lazy" alt="2. adım: formatlanacak C bölümü ve dosyaların duracağı D bölümü seçili"></figure>
 <p>Yalnızca üstte seçtiğiniz bölüm formatlanır. EFI, kurtarma bölümü, D ve diğer diskler yerinde kalır.</p>
 <div class="k"><p><b>Yedeği de aynı yere koyabilirsiniz.</b> Boyutu büyütün (örneğin 50 GB), bölümü açın ve format öncesi yedekleri bu bölüme kopyalayın. Format sırasında bu bölüme dokunulmaz, yedekler yerinde kalır. Aynı diskte oldukları için disk arızasına karşı korumaz; önemli verinin bir kopyasını başka diske de alın.</p></div>
-<figure><img src="adim2-yeni.webp" width="892" height="617" loading="lazy" alt="C bölümünü küçültüp 50 GB yeni bölüm açma seçeneği ve boyut ayarı"></figure>
+<figure><img src="adim2-yeni.webp" width="760" height="480" loading="lazy" alt="C bölümünü küçültüp 50 GB yeni bölüm açma seçeneği ve boyut ayarı"></figure>
 <h4 id="recovery">Yeni bölüm diskin neresine açılır?</h4>
 <p>Çoğu bilgisayarda C'nin arkasında bir kurtarma (Recovery) bölümü vardır. Yeni bölüm bunun arkasına değil, <b>C'nin hemen arkasına</b> açılır:</p>
 <p><code>EFI | C | Yeni bölüm | Recovery</code></p>
@@ -176,7 +176,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <li><b>Servis programları:</b> FS Kurulum ve Kullanıcı Yedek, yeni masaüstündeki <code>Araclar</code> klasörüne konur.</li>
 <li><b>Kurulum ayarları (XML):</b> Hazır ayarı ya da kendi dosyanızı kullanabilirsiniz.</li>
 </ul>
-<figure><img src="adim3.webp" width="892" height="617" loading="lazy" alt="3. adım: sürücü, Wi-Fi ve uzaktan destek anahtarları açık"></figure>
+<figure><img src="adim3.webp" width="760" height="480" loading="lazy" alt="3. adım: sürücü, Wi-Fi ve uzaktan destek anahtarları açık"></figure>
 
 <h3>4. Son kontrol</h3>
 <p>Program BitLocker'ı, boş alanı, belleği, işlemciyi, açılış bölümünü ve şarjı kontrol eder. Şunları bulursa ayrıca uyarır:</p>
@@ -193,11 +193,11 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <li><b>Turuncu:</b> Devam edebilirsiniz ama okuyun.</li>
 <li><b>Kırmızı:</b> Düzeltmeden devam edilmez.</li>
 </ul>
-<figure><img src="adim4.webp" width="892" height="617" loading="lazy" alt="4. adım: BitLocker açık olduğu için engel gösteren kontrol listesi"><figcaption>Bu örnekte BitLocker açık olduğu için "Hazırla" düğmesi kapalı. "BitLocker'ı kapat"a basıp bitmesini bekleyin, sonra "Yenile"ye basın.</figcaption></figure>
+<figure><img src="adim4.webp" width="760" height="480" loading="lazy" alt="4. adım: BitLocker açık olduğu için engel gösteren kontrol listesi"><figcaption>Bu örnekte BitLocker açık olduğu için "Hazırla" düğmesi kapalı. "BitLocker'ı kapat"a basıp bitmesini bekleyin, sonra "Yenile"ye basın.</figcaption></figure>
 
 <h3>5. Hazırlayın ve başlatın</h3>
 <p><b>Hazırla</b>'ya basınca dosyalar kopyalanır ve kurulum ortamı oluşturulur. Bu aşamada hiçbir şey silinmez, istediğiniz an iptal edebilirsiniz.</p>
-<figure><img src="adim5.webp" width="892" height="285" loading="lazy" alt="5. adım: hazırlık tamamlandı, henüz hiçbir şey silinmedi"></figure>
+<figure><img src="adim5.webp" width="760" height="480" loading="lazy" alt="5. adım: hazırlık tamamlandı, henüz hiçbir şey silinmedi"></figure>
 <p>Bitince iki düğme çıkar: <b>Dene (formatlamaz)</b> ve <b>Formatla ve kur</b>.</p>
 
 <h2 id="rst">M.2 diskler ve Intel RST / VMD</h2>
@@ -218,7 +218,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <h2 id="dene">"Dene" düğmesi</h2>
 <p>Formattan önce provadır. Bilgisayar yeniden başlar, kurulum ortamını açar, diskleri ve Windows dosyasını görüp görmediğine bakar ve <b>hiçbir şey silmeden</b> eski Windows'a döner. Uzaktan destek programınız Windows'la birlikte açılıyorsa tekrar bağlanabilirsiniz.</p>
 <p>WinToSel'i yeniden açtığınızda sonucu ana ekranda görürsünüz.</p>
-<figure><img src="sonuc.webp" width="892" height="617" loading="lazy" alt="Ana ekranda deneme başarılı mesajı ve Formatla ve kur düğmesi"></figure>
+<figure><img src="sonuc.webp" width="760" height="480" loading="lazy" alt="Ana ekranda deneme başarılı mesajı ve Formatla ve kur düğmesi"></figure>
 <p>Zorunlu değildir ama uzaktaki bir bilgisayarda, özellikle ilk kez karşılaştığınız bir modelde mutlaka yapın.</p>
 
 <h2 id="sirasinda">Kurulum sırasında ne olur?</h2>
@@ -303,7 +303,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <details><summary>Windows'un lisansı ne olur?</summary><p>Aynı sürüm (Home yerine Home, Pro yerine Pro) kurulursa, dijital lisansı olan bilgisayarlar genelde internete bağlanınca kendiliğinden etkinleşir. Program lisans vermez.</p></details>
 <details><summary>Windows 10'dan 11'e geçebilir miyim?</summary><p>Evet, aynı adımlarla. İşlemci uygun değilse program uyarır.</p></details>
 <details><summary>Hazırlık yaptım ama vazgeçtim. Ne yapmalıyım?</summary><p>WinToSel'i açıp ana ekranda <b>Hazırlığı sil</b>'e basın. Dosyalar ve açılış kaydı temizlenir.</p></details>
-<details><summary>Siyah tema var mı?</summary><p>Var. <b>Tema</b> menüsünden Beyaz veya Siyah seçilir, seçiminiz hatırlanır.</p><figure><img src="koyu.webp" width="892" height="617" loading="lazy" alt="WinToSel siyah tema"></figure></details>
+<details><summary>Siyah tema var mı?</summary><p>Var. <b>Tema</b> menüsünden Beyaz veya Siyah seçilir, seçiminiz hatırlanır.</p><figure><img src="koyu.webp" width="760" height="480" loading="lazy" alt="WinToSel siyah tema"></figure></details>
 
 <footer>Hazırlayan: Önsel Özden · <a href="../">Tüm programlar</a> · <a href="https://github.com/onselozden">GitHub</a></footer>
 </div>
