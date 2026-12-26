@@ -93,6 +93,9 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <li><b>Kaldı:</b> Disk arıza bildiriyor. Format atmadan önce diski değiştirin.</li>
 <li><b>Okunamadı:</b> Disk bilgi vermiyor. Sanal makinelerde ve bazı RAID / RST disklerde normaldir.</li>
 </ul>
+<p>Windows bir güncellemeyi bitirmek için yeniden başlatma bekliyorsa ana ekranın altında uyarı ve <b>Yeniden başlat</b> düğmesi çıkar. Önce yeniden başlatın, güncelleme bitince formata geçin.</p>
+<figure><img src="ana-guncelleme.webp" width="760" height="480" loading="lazy" alt="Ana ekranın altında bekleyen Windows güncellemesi uyarısı ve Yeniden başlat düğmesi"></figure>
+<p>Pencere küçüktür, 1024x768 çözünürlüklü eski ekranlara da sığar. Kısaltılmış bir yazının üstüne fareyle gelince tamamı görünür.</p>
 
 <h2 id="kullanim">Nerelerde kullanılır?</h2>
 <h3>Bilgisayarın başındayken, flash ile</h3>
@@ -104,6 +107,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <li><b>Formatla ve kur</b>'a basın. Bundan sonra başında beklemeniz gerekmez.</li>
 </ol>
 <div class="k"><p><b>Flash ne zaman çıkarılır?</b> <code>install.wim</code> flash'taysa doğrudan oradan kurulur, kurulum bitene kadar takılı kalmalıdır. ISO kullanıyorsanız gerekli dosyalar bilgisayara kopyalanır; kurulum dosyaları için de flash'ı seçmediyseniz hazırlık bitince çıkarabilirsiniz.</p>
+<p><b>Kendi XML'iniz varsa</b> <code>autounattend.xml</code> dosyasını da flash'ın ana dizinine, <code>WinToSel.exe</code>'nin yanına koyun. Program kendisi bulup kullanır.</p>
 <p><b>Flash'ın biçimi:</b> 4 GB'tan büyük dosya için flash NTFS olmalıdır.</p></div>
 <p>Aynı flash'la art arda birçok bilgisayar kurabilirsiniz: birini başlatıp ISO kullanıyorsanız diğerine geçersiniz. Dosyalar NAS'taysa flash'a da gerek kalmaz.</p>
 
@@ -119,7 +123,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <tr><th>Kurulacak Windows</th><td>64 bit Windows 10 veya 11</td></tr>
 <tr><th>İşlemci</th><td>64 bit. Windows 11 24H2 ve sonrası çok eski işlemcilerde açılmaz, program bunu kontrol eder.</td></tr>
 <tr><th>Bellek</th><td>En az 2 GB, önerilen 4 GB</td></tr>
-<tr><th>Boş alan</th><td>C'den başka bir bölüm ya da flash. Yoksa program C'yi küçültüp yeni bölüm açar. Boyutu siz seçersiniz: otomatik 30 GB, en az 20 GB. C'de seçtiğiniz boyuttan 4 GB fazla boş yer olmalı.</td></tr>
+<tr><th>Boş alan</th><td>C'den başka bir bölüm ya da flash. Yoksa program C'yi küçültüp yeni bölüm açar. Boyutu siz seçersiniz: otomatik 30 GB, en az 20 GB. Windows 11'i ISO indirerek kuracaksanız 30 GB'ta bırakın; Windows 10 veya hazır <code>install.wim</code> için 20 GB yeter. C'de seçtiğiniz boyuttan 4 GB fazla boş yer olmalı.</td></tr>
 <tr><th>Açılış türü</th><td>UEFI veya Legacy. Hangisiyse öyle kurulur, BIOS ayarı değiştirilmez.</td></tr>
 </table></div>
 
@@ -130,6 +134,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <li>Yedeği formatlanacak bölüme değil, başka bir diske koyun.</li>
 <li>Laptop ise şarj aletini taktırın.</li>
 <li>Uzaktan yapıyorsanız başındaki kişiye söyleyin: ekranda kurulum yazısı varken bilgisayar kapatılmayacak.</li>
+<li>Bekleyen Windows güncellemesi varsa bilgisayarı önce yeniden başlatın.</li>
 <li>BitLocker açıksa kapatılması gerekir. Program bunu görür ve kapatma düğmesi çıkarır.</li>
 </ul>
 
@@ -150,17 +155,23 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <h3>1. Windows'u seçin</h3>
 <p><b>Format At</b>'a, sonra <b>Dosya seç...</b>'e basın. Dosyanın içindeki bütün Windows'lar listelenir, kuracağınızı işaretleyin. Aynı dosyada hem Windows 10 hem 11 varsa ikisi de görünür.</p>
 <figure><img src="adim1.webp" width="760" height="480" loading="lazy" alt="1. adım: install.wim içindeki Windows 10 Pro ve Windows 11 Pro listesi"></figure>
-<div class="k"><p><b>Flash'tan kurulum:</b> <code>install.wim</code> flash'taysa kopyalanmaz, oradan kurulur. Zaman kazandırır ama flash, kurulum bitene kadar takılı kalmalıdır.</p>
+<div class="k"><p><b>Flash'tan kurulum:</b> <code>install.wim</code> flash'taysa kopyalanmaz, oradan kurulur. Zaman kazandırır ama flash, kurulum bitene kadar takılı kalmalıdır. Flash'taki bir ISO ise böyle kullanılamaz, içindeki Windows dosyası önce bilgisayara çıkarılır.</p>
 <p><b>NAS'tan kurulum:</b> Dosyalar format başlamadan bilgisayara kopyalanır, kurulum sırasında ağa ihtiyaç olmaz. Seçim penceresinde ağ sürücünüz görünmezse dosya adı kutusuna <code>\\sunucu\klasör</code> biçiminde yazın.</p></div>
 
 <h3>2. Diski seçin</h3>
-<p>Üstte formatlanacak Windows'u, altta kurulum dosyalarının duracağı yeri seçin.</p>
+<p>Solda formatlanacak Windows'u, sağda kurulum dosyalarının duracağı yeri seçin. Program uygun olanı kendisi işaretler, çoğu zaman bakıp geçmeniz yeter:</p>
+<div class="t"><table>
+<tr><th>Durum</th><th>Hazır seçili gelen</th></tr>
+<tr><td>C'den başka bir bölüm (D) var</td><td>O bölüm</td></tr>
+<tr><td>D yok, <code>install.wim</code> flash'ta</td><td>Flash. Büyük dosya kopyalanmaz.</td></tr>
+<tr><td>D yok, ISO seçildi</td><td>C'yi küçültüp yeni bölüm açma. Flash da seçilebilir ama büyük dosya yazılacağı için yavaş olur.</td></tr>
+</table></div>
 <ul>
-<li><b>D veya başka bir bölüm varsa</b> onu seçin. İçindekilere dokunulmaz, sadece <code>WinToSel</code> klasörü açılır.</li>
-<li><b>Yoksa</b> "Yeni 30 GB bölüm aç"ı seçin ve boyutunu − / + ile ayarlayın.</li>
+<li><b>D veya başka bir bölümü</b> seçerseniz içindekilere dokunulmaz, sadece <code>WinToSel</code> klasörü açılır.</li>
+<li><b>"Yeni 30 GB bölüm aç"</b>ı seçerseniz boyutunu − / + ile ayarlayın.</li>
 </ul>
 <figure><img src="adim2.webp" width="760" height="480" loading="lazy" alt="2. adım: formatlanacak C bölümü ve dosyaların duracağı D bölümü seçili"></figure>
-<p>Yalnızca üstte seçtiğiniz bölüm formatlanır. EFI, kurtarma bölümü, D ve diğer diskler yerinde kalır.</p>
+<p>Yalnızca solda seçtiğiniz bölüm formatlanır. EFI, kurtarma bölümü, D ve diğer diskler yerinde kalır.</p>
 <div class="k"><p><b>Yedeği de aynı yere koyabilirsiniz.</b> Boyutu büyütün (örneğin 50 GB), bölümü açın ve format öncesi yedekleri bu bölüme kopyalayın. Format sırasında bu bölüme dokunulmaz, yedekler yerinde kalır. Aynı diskte oldukları için disk arızasına karşı korumaz; önemli verinin bir kopyasını başka diske de alın.</p></div>
 <figure><img src="adim2-yeni.webp" width="760" height="480" loading="lazy" alt="C bölümünü küçültüp 50 GB yeni bölüm açma seçeneği ve boyut ayarı"></figure>
 <h4 id="recovery">Yeni bölüm diskin neresine açılır?</h4>
@@ -173,7 +184,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <li><b>Sürücüler:</b> Bu bilgisayara sonradan kurulan sürücüler yeni Windows'a taşınır. Disk sürücüsü bu anahtar kapalı olsa da taşınır (<a href="#rst">RST / VMD</a>).</li>
 <li><b>Wi-Fi ayarları:</b> Kayıtlı ağlar şifreleriyle taşınır.</li>
 <li><b>Dosbil Uzaktan Destek:</b> Hazırlık sırasında internetten indirilir, masaüstü açılınca kurulur.</li>
-<li><b>Servis programları:</b> FS Kurulum ve Kullanıcı Yedek, yeni masaüstündeki <code>Araclar</code> klasörüne konur.</li>
+<li><b>Servis programları:</b> FS Kurulum ve Kullanıcı Yedek, yeni masaüstündeki <code>Araclar</code> klasörüne konur. Her seferinde en güncel sürümleri indirilir.</li>
 <li><b>Kurulum ayarları (XML):</b> Hazır ayarı ya da kendi dosyanızı kullanabilirsiniz.</li>
 </ul>
 <figure><img src="adim3.webp" width="760" height="480" loading="lazy" alt="3. adım: sürücü, Wi-Fi ve uzaktan destek anahtarları açık"></figure>
@@ -191,7 +202,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 </ul>
 <ul>
 <li><b>Yeşil:</b> Uygun.</li>
-<li><b>Turuncu:</b> Devam edebilirsiniz ama okuyun.</li>
+<li><b>Turuncu:</b> Üstte, açıklamasıyla görünür. Devam edebilirsiniz ama okuyun.</li>
 <li><b>Kırmızı:</b> Düzeltmeden devam edilmez.</li>
 </ul>
 <figure><img src="adim4.webp" width="760" height="480" loading="lazy" alt="4. adım: BitLocker açık olduğu için engel gösteren kontrol listesi"><figcaption>Bu örnekte BitLocker açık olduğu için "Hazırla" düğmesi kapalı. "BitLocker'ı kapat"a basıp bitmesini bekleyin, sonra "Yenile"ye basın.</figcaption></figure>
@@ -231,11 +242,12 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <li>Sürücüler ve ayarlar aktarılır.</li>
 <li>Açılış dosyaları yazılır ve bilgisayar yeniden başlar.</li>
 </ol>
+<p>UEFI bilgisayarlarda flash takılı ve BIOS'ta ilk sırada olsa bile bilgisayarın diskten açılması istenir.</p>
 <p>Ekranda tam sayfa "Windows kuruluyor" yazısı, yüzde ve adım numarası görünür. Klavye ve fare kilitlidir, bilgisayarın başındaki kişi yanlışlıkla bir şeye basamaz. Uzaktaysanız size telefonda hangi adımda olduğunu okuyabilir.</p>
 
 <h2 id="sonrasi">Format bittikten sonra</h2>
 <ol>
-<li>Windows ilk açılış ayarlarını yapar ve şifresiz "user" kullanıcısıyla, düğmeye basmadan masaüstüne düşer. Bu sırada güncelleme indirmesi beklenmez, Windows Update masaüstü gelince açılır.</li>
+<li>Windows ilk açılış ayarlarını yapar ve şifresiz "user" kullanıcısıyla, düğmeye basmadan masaüstüne düşer. İlk açılıştaki güncelleme indirmesi atlanır, böylece yavaş internette beklemezsiniz. Windows Update masaüstü gelince açılır, güncellemeleri oradan alırsınız.</li>
 <li>Wi-Fi ağları eklenir. Kablolu bağlantı varsa zaten çalışır.</li>
 <li>Eski Windows'ta sabit IP varsa aynı ağ kartına yeniden verilir.</li>
 <li>FS Kurulum ve Kullanıcı Yedek, masaüstündeki <code>Araclar</code> klasörüne konur.</li>
@@ -271,7 +283,8 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <li>Dosyayı <code>WinToSel.exe</code> ile aynı klasöre koyun, program kendisi bulur.</li>
 <li>Ya da 3. adımda <b>XML seç...</b>'e basın.</li>
 </ul>
-<p>Asıl dosyanız değişmez, geçici bir kopyası kullanılır. XML'deki disk bölümleme ve Windows sürümü ayarları dikkate alınmaz, bunları programda seçersiniz.</p>
+<p>Asıl dosyanız değişmez, geçici bir kopyası kullanılır. XML'deki disk bölümleme ve Windows sürümü ayarları dikkate alınmaz, bunları programda seçersiniz. Hangi XML'in kullanılacağı 3. adımda yazar.</p>
+<p>ISO'nun veya <code>install.wim</code>'in içinde başka bir XML varsa kullanılmaz, yalnızca sizin seçtiğiniz geçerlidir.</p>
 <div class="u"><p>XML'inizde Wi-Fi veya kullanıcı şifresi varsa dosyayı herkese açık bir yere koymayın, şifreler içinde açık yazar.</p></div>
 
 <h2 id="kodlar">Hata kodları</h2>
@@ -304,6 +317,9 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <details><summary>Windows'un lisansı ne olur?</summary><p>Aynı sürüm (Home yerine Home, Pro yerine Pro) kurulursa, dijital lisansı olan bilgisayarlar genelde internete bağlanınca kendiliğinden etkinleşir. Program lisans vermez.</p></details>
 <details><summary>Windows 10'dan 11'e geçebilir miyim?</summary><p>Evet, aynı adımlarla. İşlemci uygun değilse program uyarır.</p></details>
 <details><summary>Hazırlık yaptım ama vazgeçtim. Ne yapmalıyım?</summary><p>WinToSel'i açıp ana ekranda <b>Hazırlığı sil</b>'e basın. Dosyalar ve açılış kaydı temizlenir.</p></details>
+<details><summary>Bazı ISO'larda bir sürü Windows çıkıyor, hangisini seçeyim?</summary><p>Bilgisayarda şu an hangisi kuruluysa onu: Home ise Home, Pro ise Pro. Farklısını seçerseniz program lisans için uyarır.</p></details>
+<details><summary>Hyper-V'de deneyince "Oturum aç" düğmesi çıkıyor</summary><p>Düğmeyi Hyper-V'nin <b>Gelişmiş Oturum</b> özelliği çıkarır. Sanal makine penceresinde <b>Görünüm &gt; Gelişmiş Oturum</b>'un işaretini kaldırın, masaüstü doğrudan gelir. Bu özellik kapalıyken ve Windows Home'da kopyala yapıştırla dosya aktarılamaz.</p></details>
+<details><summary>İlk açılışta şifre sorarsa?</summary><p>Hazır ayarda ilk oturum geçici bir şifreyle açılır ve şifre hemen silinir. Normalde görmezsiniz. Yine de sorarsa <code>WinToSel1</code> yazın.</p></details>
 <details><summary>Siyah tema var mı?</summary><p>Var. <b>Tema</b> menüsünden Beyaz veya Siyah seçilir, seçiminiz hatırlanır.</p><figure><img src="koyu.webp" width="760" height="480" loading="lazy" alt="WinToSel siyah tema"></figure></details>
 
 <footer>Hazırlayan: Önsel Özden · <a href="../">Tüm programlar</a> · <a href="https://github.com/onselozden">GitHub</a></footer>
