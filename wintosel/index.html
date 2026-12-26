@@ -61,6 +61,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <li><a href="#once">Başlamadan önce</a></li>
 <li><a href="#iso">ISO indirme</a></li>
 <li><a href="#adimlar">Adım adım format</a></li>
+<li><a href="#rst">M.2 diskler ve Intel RST / VMD</a></li>
 <li><a href="#dene">"Dene" düğmesi</a></li>
 <li><a href="#sirasinda">Kurulum sırasında ne olur?</a></li>
 <li><a href="#sonrasi">Format bittikten sonra</a></li>
@@ -133,7 +134,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 
 <h3>3. Aktarılacakları seçin</h3>
 <ul>
-<li><b>Sürücüler:</b> Bu bilgisayara sonradan kurulan sürücüler yeni Windows'a taşınır.</li>
+<li><b>Sürücüler:</b> Bu bilgisayara sonradan kurulan sürücüler yeni Windows'a taşınır. Disk sürücüsü bu anahtar kapalı olsa da taşınır (<a href="#rst">RST / VMD</a>).</li>
 <li><b>Wi-Fi ayarları:</b> Kayıtlı ağlar şifreleriyle taşınır.</li>
 <li><b>Dosbil Uzaktan Destek:</b> Masaüstü açılınca internetten indirilip kurulur.</li>
 <li><b>Geçici bölümü sonra sil:</b> Program 20 GB'lık bölüm açtıysa, iş bitince silinip C'ye eklenir.</li>
@@ -154,6 +155,21 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <p><b>Hazırla</b>'ya basınca dosyalar kopyalanır ve kurulum ortamı oluşturulur. Bu aşamada hiçbir şey silinmez, istediğiniz an iptal edebilirsiniz.</p>
 <figure><img src="adim5.webp" width="892" height="285" loading="lazy" alt="5. adım: hazırlık tamamlandı, henüz hiçbir şey silinmedi"></figure>
 <p>Bitince iki düğme çıkar: <b>Dene (formatlamaz)</b> ve <b>Formatla ve kur</b>.</p>
+
+<h2 id="rst">M.2 diskler ve Intel RST / VMD</h2>
+<p>Bazı bilgisayarlarda, özellikle yeni Intel işlemcili laptoplarda, M.2 (NVMe) disk <b>Intel RST</b> veya <b>VMD</b> üzerinden çalışır. Normal kurulum USB'sinde bu sürücü yoksa "disk bulunamadı" ekranı çıkar ve sürücüyü elle göstermeniz gerekir.</p>
+<p>WinToSel bunun için ayrı sürücü aratmaz, çalışan Windows'ta kurulu olanı kullanır:</p>
+<ol>
+<li>Kurulu disk sürücüsünü bulur ve son kontrolde adını gösterir (örneğin <code>iaStorVD.inf</code>).</li>
+<li>Sürücüyü kurulum ortamına koyar. Disk ilk anda görünmezse yükleyip yeniden arar.</li>
+<li>Aynı sürücüyü yeni Windows'a da ekler. Bu, 3. adımda "Sürücüler" kapalı olsa bile yapılır, çünkü sürücü olmazsa yeni Windows açılamayabilir.</li>
+</ol>
+<ul>
+<li>Flash'tan kurulumda, flash'ın ana dizininde <code>$WinPEDriver$</code> klasörü varsa içindeki disk sürücüleri de kullanılır.</li>
+<li>BIOS'ta RST/VMD ayarını değiştirmeniz gerekmez. Hazırlıktan sonra da değiştirmeyin.</li>
+<li>Windows 7 / 8.1'deki eski disk sürücüleri yalnızca kurulum ortamına konur, yeni Windows'a eklenmez.</li>
+<li>Böyle bir bilgisayarda formattan önce <b>Dene</b>'ye basın. Disk görünmezse hiçbir şey silinmeden eski Windows'a dönülür.</li>
+</ul>
 
 <h2 id="dene">"Dene" düğmesi</h2>
 <p>Formattan önce provadır. Bilgisayar yeniden başlar, kurulum ortamını açar, diskleri ve Windows dosyasını görüp görmediğine bakar ve <b>hiçbir şey silmeden</b> eski Windows'a döner. Uzaktan destek programınız Windows'la birlikte açılıyorsa tekrar bağlanabilirsiniz.</p>
@@ -215,7 +231,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <tr><th>Kod</th><th>Anlamı</th></tr>
 <tr><td>E10</td><td>Kurulum dosyalarının olduğu bölüm bulunamadı</td></tr>
 <tr><td>E11</td><td>Emir dosyası okunamadı</td></tr>
-<tr><td>E12</td><td>Formatlanacak bölüm bulunamadı</td></tr>
+<tr><td>E12</td><td>Formatlanacak bölüm bulunamadı. Disk sürücüsü (RST / VMD) yüklenememiş olabilir.</td></tr>
 <tr><td>E13</td><td>Açılış bölümü bulunamadı</td></tr>
 <tr><td>E14</td><td>Windows dosyasının olduğu disk veya flash bulunamadı. Flash çıkarılmış olabilir.</td></tr>
 <tr><td>E15</td><td>Bölümün boyutu değişmiş, güvenlik için durduruldu</td></tr>
