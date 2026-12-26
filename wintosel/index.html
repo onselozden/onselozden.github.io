@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WinToSel · Çalışan Windows'ta uzaktan format</title>
-<meta name="description" content="WinToSel, çalışan Windows'ta USB takmadan, uzaktan format atıp Windows 10 veya 11 kurar. Adım adım anlatım.">
+<title>WinToSel · Kolay Windows kurulumu ve format</title>
+<meta name="description" content="WinToSel ile BIOS'a girmeden, birkaç tıkla format atıp Windows 10 veya 11 kurun. İster bilgisayarın başında, ister uzaktan. Adım adım anlatım.">
 <link rel="icon" href="logo.png">
 <style>
 :root{--bg:#f5f6f8;--card:#fff;--tx:#16181d;--mut:#5d6470;--bd:#e2e5ea;--ac:#0a66d8;--ac2:#e8f0fc;--wr:#fff4e0;--wrb:#f0c36d}
@@ -48,15 +48,17 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <div class="w">
 <a class="top" href="../">‹ Tüm programlar</a>
 
-<div class="hd"><img src="logo.png" alt="WinToSel logosu"><div><h1>WinToSel</h1><p>Çalışan Windows'ta, USB takmadan, uzaktan format</p></div></div>
+<div class="hd"><img src="logo.png" alt="WinToSel logosu"><div><h1>WinToSel</h1><p>BIOS'la uğraşmadan, birkaç tıkla format ve Windows kurulumu</p></div></div>
 
-<p>WinToSel, açık olan Windows'un içinden bilgisayara format atıp Windows 10 veya 11 kurar. Başında olmanız gerekmez: uzaktan bağlanır, seçimleri yaparsınız, bilgisayar yeniden başlar ve gerisini kendisi yapar. Kurulum bitince masaüstü açılır ve uzaktan destek programı kurulur, böylece tekrar bağlanabilirsiniz.</p>
+<p>WinToSel, açık olan Windows'un içinden bilgisayara format atıp Windows 10 veya 11 kurar. Programı açar, Windows'u ve diski seçer, başlatırsınız. Bilgisayar yeniden başlar ve gerisini kendisi yapar, masaüstü hazır gelir.</p>
+<p><b>Bilgisayarın başındayken de uzaktan da kullanılır.</b> Önyüklenebilir USB hazırlamak, açılışta tuş kovalamak, BIOS'tan USB seçmek yok.</p>
 
 <div class="u"><p><b>Test aşamasında.</b> Program henüz deneniyor, bu yüzden indirme bağlantısı yok. Denemeler bitince buraya eklenecek. Bu sayfa programın nasıl çalışmak üzere tasarlandığını anlatır.</p></div>
 
 <nav class="k" aria-label="İçindekiler"><b>İçindekiler</b>
 <ol>
 <li><a href="#ne-ise-yarar">Ne işe yarar?</a></li>
+<li><a href="#kullanim">Nerelerde kullanılır?</a></li>
 <li><a href="#gerekenler">Neler gerekir?</a></li>
 <li><a href="#once">Başlamadan önce</a></li>
 <li><a href="#iso">ISO indirme</a></li>
@@ -73,15 +75,35 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 </ol></nav>
 
 <h2 id="ne-ise-yarar">Ne işe yarar?</h2>
-<p>Normalde format için kurulum USB'si hazırlar, bilgisayarın başına gider, BIOS'tan USB'yi seçersiniz. WinToSel bunların hiçbirini istemez.</p>
+<p>Normalde format için kurulum USB'si hazırlar, BIOS'a girip USB'den açılış seçer, bölümleri silip kurulum sorularını cevaplar, sonra sürücü ararsınız. WinToSel bunların yerine Windows'un içinden birkaç seçim yaptırır.</p>
 <ul>
-<li><b>Uzaktan format:</b> Müşterinin bilgisayarına bağlanıp format atarsınız.</li>
+<li><b>BIOS'a girmezsiniz:</b> USB'den açılış, Secure Boot veya UEFI/Legacy ayarıyla uğraşmazsınız.</li>
+<li><b>Başında ya da uzaktan:</b> Flash'ı takıp başlatabilir veya bilgisayara uzaktan bağlanıp format atabilirsiniz.</li>
 <li><b>ISO veya kendi WIM dosyanız:</b> ISO, <code>install.wim</code> ya da <code>install.esd</code> kullanabilirsiniz. Dosya diskte, flash'ta veya NAS'ta olabilir.</li>
 <li><b>Sürücüler ve Wi-Fi taşınır:</b> Yeni Windows açılınca internete bağlanabilsin diye eskisindeki sürücüler ve kayıtlı ağlar aktarılır.</li>
 <li><b>Soru sormaz:</b> Dil, kullanıcı ve ayarlar hazır gelir, doğrudan masaüstü açılır.</li>
 <li><b>Yarıda kalmaz:</b> Kurulum sırasında elektrik kesilirse, bilgisayar açılınca kurulum yeniden başlar.</li>
 </ul>
 <figure><img src="ana.webp" width="892" height="617" alt="WinToSel ana ekranı: Format At ve ISO İndir kartları"><figcaption>Ana ekran. Ekran görüntülerindeki diskler örnektir.</figcaption></figure>
+
+<h2 id="kullanim">Nerelerde kullanılır?</h2>
+<h3>Bilgisayarın başındayken, flash ile</h3>
+<p>En kolay yolu programı ve Windows dosyasını aynı flash'ta taşımaktır. Flash'ın önyüklenebilir olması gerekmez, sıradan bir flash yeter.</p>
+<ol>
+<li>Flash'a <code>WinToSel.exe</code> ile bir ISO veya <code>install.wim</code> koyun.</li>
+<li>Bilgisayar açıkken flash'ı takın ve programı flash'tan çalıştırın.</li>
+<li>Windows'u ve diski seçin, ayarları geçin.</li>
+<li><b>Formatla ve kur</b>'a basın. Bundan sonra başında beklemeniz gerekmez.</li>
+</ol>
+<div class="k"><p><b>Flash ne zaman çıkarılır?</b> <code>install.wim</code> flash'taysa doğrudan oradan kurulur, kurulum bitene kadar takılı kalmalıdır. ISO kullanıyorsanız gerekli dosyalar bilgisayara kopyalanır; kurulum dosyaları için de flash'ı seçmediyseniz hazırlık bitince çıkarabilirsiniz.</p>
+<p><b>Flash'ın biçimi:</b> 4 GB'tan büyük dosya için flash NTFS olmalıdır.</p></div>
+<p>Aynı flash'la art arda birçok bilgisayar kurabilirsiniz: birini başlatıp ISO kullanıyorsanız diğerine geçersiniz. Dosyalar NAS'taysa flash'a da gerek kalmaz.</p>
+
+<h3>Uzaktan</h3>
+<p>Uzaktan destek programıyla bağlanır, aynı adımları yaparsınız. Kurulum bitince Dosbil Uzaktan Destek kendiliğinden kurulur, arayıp ID'yi alır ve tekrar bağlanırsınız. Başındaki kişinin bilgisayardan anlaması gerekmez, sadece kapatmaması yeter.</p>
+
+<h3>Ne zaman kullanılamaz?</h3>
+<p>Program açık olan Windows'un içinden çalışır. Windows hiç açılmıyorsa veya disk boşsa klasik kurulum USB'si gerekir.</p>
 
 <h2 id="gerekenler">Neler gerekir?</h2>
 <div class="t"><table>
@@ -99,7 +121,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <li>Kullanıcı dosyalarını yedekleyin. Bunun için <a href="../">Kullanıcı Yedek</a> programını kullanabilirsiniz.</li>
 <li>Yedeği formatlanacak bölüme değil, başka bir diske koyun.</li>
 <li>Laptop ise şarj aletini taktırın.</li>
-<li>Müşteriye telefonda söyleyin: ekranda kurulum yazısı varken bilgisayar kapatılmayacak.</li>
+<li>Uzaktan yapıyorsanız başındaki kişiye söyleyin: ekranda kurulum yazısı varken bilgisayar kapatılmayacak.</li>
 <li>BitLocker açıksa kapatılması gerekir. Program bunu görür ve kapatma düğmesi çıkarır.</li>
 </ul>
 
@@ -186,7 +208,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <li>Sürücüler ve ayarlar aktarılır.</li>
 <li>Açılış dosyaları yazılır ve bilgisayar yeniden başlar.</li>
 </ol>
-<p>Ekranda tam sayfa "Windows kuruluyor" yazısı, yüzde ve adım numarası görünür. Klavye ve fare kilitlidir, bilgisayarın başındaki kişi yanlışlıkla bir şeye basamaz. Size telefonda hangi adımda olduğunu okuyabilir.</p>
+<p>Ekranda tam sayfa "Windows kuruluyor" yazısı, yüzde ve adım numarası görünür. Klavye ve fare kilitlidir, bilgisayarın başındaki kişi yanlışlıkla bir şeye basamaz. Uzaktaysanız size telefonda hangi adımda olduğunu okuyabilir.</p>
 
 <h2 id="sonrasi">Format bittikten sonra</h2>
 <ol>
@@ -195,7 +217,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <li>Dosbil Uzaktan Destek indirilip kurulur ve açılır. İnternet hemen gelmezse beklenir ve tekrar denenir.</li>
 <li>Kurulumda kullanılan geçici dosyalar ve kayıtlı şifre içeren dosyalar silinir.</li>
 </ol>
-<p>Bundan sonra arayıp ID'yi alır, bağlanır ve programları kurmaya devam edersiniz. İnternet hiç gelmezse ekranda "ağ kablosunu takın veya Wi-Fi'a bağlanın" yazar.</p>
+<p>Bundan sonra programları kurmaya geçebilirsiniz. Uzaktaysanız arayıp ID'yi alır, tekrar bağlanırsınız. Başındaysanız ve uzaktan destek istemiyorsanız 3. adımda kapatabilirsiniz. İnternet hiç gelmezse ekranda "ağ kablosunu takın veya Wi-Fi'a bağlanın" yazar.</p>
 
 <h2 id="guvenlik">Bir şey ters giderse</h2>
 <div class="t"><table>
