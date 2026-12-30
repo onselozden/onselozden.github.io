@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Windows Kurulum Flash'ı · Özellikler ve kullanım</title>
+<meta name="description" content="Önsel'in hazırladığı kurulum flash'ının özellikleri: Windows kurma, yedek, imaj, klonlama, onarım ve disk yönetimi.">
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--tx:#16181d;--mut:#5d6470;--bd:#e2e5ea;--ac:#0a66d8;--ac2:#e8f0fc;--wr:#fff4e0;--wrb:#f0c36d}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b21;--tx:#e9ebef;--mut:#9aa1ad;--bd:#2a2e36;--ac:#4c9bff;--ac2:#1a2638;--wr:#2b2314;--wrb:#6b5220}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}
+.w{max-width:1160px;margin:0 auto;padding:28px 24px 40px}
+.iki{display:grid;grid-template-columns:25% minmax(0,1fr);gap:36px;align-items:start;margin-top:18px}
+main>:first-child{margin-top:0}
+a{color:var(--ac)}
+.top{font-size:.9rem;text-decoration:none}
+.hd{display:flex;gap:18px;align-items:center;margin:22px 0 14px}
+.hd img{width:84px;height:84px;flex-shrink:0}
+h1{margin:0;font-size:2rem;letter-spacing:-.02em;line-height:1.2}
+.hd p{margin:4px 0 0;color:var(--mut)}
+h2{font-size:1.35rem;letter-spacing:-.01em;margin:44px 0 10px;line-height:1.3}
+h3{font-size:1.05rem;margin:28px 0 6px}
+h4{font-size:.98rem;margin:20px 0 4px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+figure{margin:14px 0 6px}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--bd);border-radius:12px}
+figcaption{color:var(--mut);font-size:.85rem;margin-top:6px}
+.k{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin:14px 0}
+.u{background:var(--wr);border:1px solid var(--wrb);border-radius:12px;padding:14px 18px;margin:14px 0}
+.k p:first-child,.u p:first-child{margin-top:0}.k p:last-child,.u p:last-child{margin-bottom:0}
+nav{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;font-size:.93rem}
+nav.k{margin:0;padding:14px 10px}
+nav b{display:block;padding:0 10px 6px}
+nav ol{list-style:none;margin:0;padding:0}
+nav ol ol{padding-left:14px}
+nav li{margin:0}
+nav a{display:block;padding:5px 10px;border-radius:8px;color:var(--tx);text-decoration:none;line-height:1.35}
+nav a:hover{background:var(--ac2)}
+nav a.a{background:var(--ac2);color:var(--ac);font-weight:600}
+.t{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;background:var(--card);margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:9px 14px;border-top:1px solid var(--bd);vertical-align:top}
+tr:first-child th{border-top:0}
+th{color:var(--mut);font-weight:600}
+code{background:var(--ac2);padding:1px 6px;border-radius:6px;font-size:.92em;overflow-wrap:anywhere}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:11px 18px;margin:8px 0}
+summary{font-weight:600;cursor:pointer}
+.ind{margin:16px 0}.ind a{display:inline-block;background:#0a5cff;color:#fff;text-decoration:none;font-weight:600;padding:10px 24px;border-radius:22px;margin-right:10px}.ind span{color:var(--mut);font-size:.9rem}
+footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
+@media (max-width:820px){.w{padding:22px 18px 40px}.iki{display:block}nav{position:static;max-height:none}nav.k{margin:0 0 22px}}
+@media (max-width:600px){h1{font-size:1.6rem}.hd img{width:64px;height:64px}}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="hd"><img src="logo.png" alt=""><div><h1>Windows Kurulum Flash'ı</h1><p>Kurulum, yedek, imaj, onarım ve disk işleri tek ekranda</p></div></div>
+<div class="iki">
+<nav class="k" aria-label="İçindekiler"><b>İçindekiler</b>
+<ol>
+<li><a href="#ne">Ne işe yarar?</a></li>
+<li><a href="#kurulum">Windows kurmak</a></li>
+<li><a href="#surumler">Eski sürümler, 32 bit ve başka ISO</a></li>
+<li><a href="#agdan">Ağdan kurmak</a></li>
+<li><a href="#yedek">Yedekleme ve kurtarma</a><ol><li><a href="#dosya">Dosya yedeği</a></li><li><a href="#imaj">İmaj al</a></li><li><a href="#yukle">İmajdan yükle</a></li><li><a href="#klon">Disk klonla</a></li></ol></li>
+<li><a href="#onar">Windows'u onarmak</a></li>
+<li><a href="#disk">Disk yönetimi</a></li>
+<li><a href="#dosyalar">Dosyalar</a></li>
+<li><a href="#sorular">Sık sorulanlar</a></li>
+</ol></nav>
+<main>
+<p>Bu sayfa, Önsel'in hazırladığı kurulum flash'ını kullananlar içindir. Flash'ta neler olduğunu ve nasıl kullanıldığını resimlerle anlatır.</p>
+<div class="u"><p><b>Bu program internete yüklenmeyecektir.</b> İndirme linki yoktur, sadece Önsel'in hazırladığı flash'larda bulunur.</p></div>
+<h2 id="ne">Ne işe yarar?</h2>
+<p>Flash'tan açınca Windows'un kendi kurulum ekranı yerine tek bir ekran gelir. Kurulum, yedek, imaj, klonlama, onarım ve disk işleri aynı yerden yapılır.</p>
+<ul><li>Diskleri kendisi tanır, sağlık durumunu yanında gösterir.</li><li>Silinecek ve kalacak bölümler baştan bellidir. Eski Windows'un bölümleri işaretli, <b>D: gibi veri bölümleri işaretsiz</b> gelir.</li><li>UEFI ve Legacy bilgisayarlarda açılır.</li></ul>
+<figure><a href="ana.webp"><img src="ana.webp" width="1366" height="768" loading="lazy" alt="Ana ekran. Solda Windows sürümleri ve araçlar, sağda diskler."></a><figcaption>Ana ekran. Solda Windows sürümleri ve araçlar, sağda diskler.</figcaption></figure>
+<h2 id="kurulum">Windows kurmak</h2>
+<ol><li>Bilgisayarı flash'tan açın.</li><li>Soldan Windows sürümünü seçin. 11 Pro seçili gelir.</li><li>Sağda silinecek bölümlerin işaretine bakın. Kalmasını istediğinizin işaretini kaldırın.</li><li><b>Kuruluma başla</b>'ya basın, silinecekleri okuyup onaylayın.</li><li>Bitince flash'ı çıkarın, bilgisayar kendisi yeniden başlar.</li></ol>
+<p>Disk tamamen boşsa silinecek bir şey olmadığı için onay sorulmaz, kurulum hemen başlar.</p>
+<figure><a href="onay.webp"><img src="onay.webp" width="1366" height="768" loading="lazy" alt="Silinecekler ve kalacaklar kurulumdan önce tek listede gösterilir."></a><figcaption>Silinecekler ve kalacaklar kurulumdan önce tek listede gösterilir.</figcaption></figure>
+<figure><a href="kuruluyor.webp"><img src="kuruluyor.webp" width="1366" height="768" loading="lazy" alt="Kurulum sırasında hangi adımda olduğu görünür."></a><figcaption>Kurulum sırasında hangi adımda olduğu görünür.</figcaption></figure>
+<figure><a href="bitti.webp"><img src="bitti.webp" width="1366" height="768" loading="lazy" alt="Bu yazı gelince flash çıkarılabilir."></a><figcaption>Bu yazı gelince flash çıkarılabilir.</figcaption></figure>
+<h3>Otokur</h3><p>İşaretliyse dil, kullanıcı ve benzeri sorular sorulmadan kurulum tamamlanır. İşareti kaldırırsanız Windows kendi sorularını sorar.</p>
+<h2 id="surumler">Eski sürümler, 32 bit ve başka ISO</h2>
+<p>Flash'taki Windows 7 ve 8.1 de listede çıkar. 32 ve 64 bit sürümü olanlarda önce hangisi olduğu sorulur.</p>
+<figure><a href="bit.webp"><img src="bit.webp" width="1366" height="768" loading="lazy" alt="32 ve 64 bit renkleriyle ayrılır, karışmaz."></a><figcaption>32 ve 64 bit renkleriyle ayrılır, karışmaz.</figcaption></figure>
+<p><b>Başka WIM / ISO</b> ile flash'taki veya takılı bir diskteki başka bir Windows dosyasından da kurulur. ISO'yu açmaya gerek yoktur.</p>
+<figure><a href="baska.webp"><img src="baska.webp" width="1366" height="768" loading="lazy" alt="Flash&#x27;taki diğer Windows dosyaları."></a><figcaption>Flash&#x27;taki diğer Windows dosyaları.</figcaption></figure>
+<h2 id="agdan">Ağdan kurmak</h2>
+<p><b>Ağdan kur</b> ile Windows dosyası ağdaki bir klasörden kullanılır, flash'a kopyalamak gerekmez. Adresi, kullanıcı adını ve şifreyi yazmanız yeter. Bağlantı koparsa bekler, gelince devam eder.</p>
+<figure><a href="agdan.webp"><img src="agdan.webp" width="1366" height="768" loading="lazy" alt="Ağdaki klasördeki WIM ve ISO dosyaları."></a><figcaption>Ağdaki klasördeki WIM ve ISO dosyaları.</figcaption></figure>
+<p>Kablolu ağ gerekir. Wi-Fi ile çalışmaz.</p>
+<h2 id="yedek">Yedekleme ve kurtarma</h2>
+<p>Dört sekme var. Dosya yedeği ve imajlar takılı bir diske de ağdaki bir klasöre de kaydedilir.</p>
+<h3 id="dosya">Dosya yedeği</h3><p>Seçtiğiniz kullanıcıların Masaüstü, Belgeler, İndirilenler gibi klasörlerini ve bilgisayarın sürücülerini kopyalar. <b>Kurulumdan önce yedekle</b> derseniz yedek tam alınmadan hiçbir şey silinmez.</p>
+<figure><a href="dosya-yedegi.webp"><img src="dosya-yedegi.webp" width="1366" height="768" loading="lazy" alt="Kullanıcılar tek tek seçilir. AppData alınmaz."></a><figcaption>Kullanıcılar tek tek seçilir. AppData alınmaz.</figcaption></figure>
+<h3 id="imaj">İmaj al</h3><p>Diskin tamamını veya seçtiğiniz bölümleri tek klasöre kaydeder. Eski diske hiçbir şey yazılmaz.</p>
+<div class="t"><table><tr><th>Tür</th><th>Boyut</th><th>Sanal makinede açma</th></tr><tr><td>Sıkıştırılmış</td><td>Daha küçük</td><td>VMware: yanındaki .ovf dosyasına çift tıklanır</td></tr><tr><td>Sıkıştırmasız</td><td>Dolu alan kadar</td><td>Hyper-V: yanındaki "Hyper-V ile Aç" dosyasına çift tıklanır</td></tr></table></div>
+<figure><a href="imaj-al.webp"><img src="imaj-al.webp" width="1366" height="768" loading="lazy" alt="İki tür de istenince diske geri yüklenir."></a><figcaption>İki tür de istenince diske geri yüklenir.</figcaption></figure>
+<h3 id="yukle">İmajdan yükle</h3><p>İmajı aynı diske, yeni bir diske veya dolu alan sığıyorsa daha küçük bir diske geri yazar. Sadece C'yi veya sadece D'yi de seçebilirsiniz. Seçilen diskteki her şey silinir, önce onay sorulur.</p>
+<figure><a href="imaj-yukle.webp"><img src="imaj-yukle.webp" width="1366" height="768" loading="lazy" alt="Diskin son hali yüklemeden önce gösterilir."></a><figcaption>Diskin son hali yüklemeden önce gösterilir.</figcaption></figure>
+<h3 id="klon">Disk klonla</h3><p>Eski diski yeni diske doğrudan aktarır, araya imaj girmez. HDD'den SSD'ye geçerken kullanılır. Bitince bilgisayarı kapatıp eski diski sökün.</p>
+<figure><a href="klonla.webp"><img src="klonla.webp" width="1366" height="768" loading="lazy" alt="Klonlanacak bölümler ve yeni diskin düzeni."></a><figcaption>Klonlanacak bölümler ve yeni diskin düzeni.</figcaption></figure>
+<div class="u"><p><b>İmaj alma, imajdan yükleme ve bölüm seçerek klonlama yeni eklendi.</b> Yeni diskten açılıp dosyalar kontrol edilmeden eski diski silmeyin.</p></div>
+<h2 id="onar">Windows'u onarmak</h2>
+<p>Açılmayan Windows'ta neyin bozuk olduğuna bakar, yapılacakları önerir. Format atmaz, dosyalar ve programlar kalır.</p>
+<figure><a href="onar.webp"><img src="onar.webp" width="1366" height="768" loading="lazy" alt="Bulunan sorunlar ve önerilen işlemler."></a><figcaption>Bulunan sorunlar ve önerilen işlemler.</figcaption></figure>
+<h2 id="disk">Disk yönetimi</h2>
+<p>Bölümleri fareyle büyütür, küçültür, kaydırırsınız. Bölüm açma, birleştirme, kopyalama, harf değiştirme ve GPT'ye çevirme de buradadır. Seçtikleriniz önce listeye eklenir, <b>Uygula</b> demeden hiçbiri yapılmaz.</p>
+<figure><a href="disk.webp"><img src="disk.webp" width="1366" height="768" loading="lazy" alt="Bekleyen işlemler altta listelenir, geri alınabilir."></a><figcaption>Bekleyen işlemler altta listelenir, geri alınabilir.</figcaption></figure>
+<h3>Silinen bölümü bulma</h3><p>Yanlışlıkla silinen bölümü arar, sağlamsa geri getirir. O diske yeni bir şey yazmadan deneyin.</p>
+<figure><a href="silinen.webp"><img src="silinen.webp" width="1366" height="768" loading="lazy" alt="Bulunan bölümlerin sağlam olup olmadığı yazar."></a><figcaption>Bulunan bölümlerin sağlam olup olmadığı yazar.</figcaption></figure>
+<p>Diskte bozuk yer olup olmadığını <b>Yüzey testi</b> ile görebilirsiniz.</p>
+<h2 id="dosyalar">Dosyalar</h2>
+<p>Windows açılmasa bile diskteki dosyalara bakıp başka diske veya flash'a kopyalarsınız.</p>
+<figure><a href="dosyalar.webp"><img src="dosyalar.webp" width="1366" height="768" loading="lazy" alt="Sol tarafta diskler, sağda klasörler."></a><figcaption>Sol tarafta diskler, sağda klasörler.</figcaption></figure>
+<h2 id="sorular">Sık sorulanlar</h2>
+<details><summary>Disk görünmüyor, ne yapayım?</summary><p>Bilgisayarda Intel RST veya VMD açıktır. Üstteki <b>VMD / RST / RAID sürücüsü ekle</b> düğmesinden sürücünün klasörünü seçin.</p></details>
+<details><summary>Bölüm kilitli görünüyor.</summary><p>BitLocker açıktır. Bölümün yanındaki <b>Anahtar gir</b>'e basıp 48 haneli kurtarma anahtarını yazın.</p></details>
+<details><summary>"Flash'ı UEFI açın" yazıyor.</summary><p>Diskin türüyle flash'ın açılış şekli uymuyor. Açılış menüsünden flash'ın UEFI yazan satırını seçin.</p></details>
+<details><summary>D: bölümüm silinir mi?</summary><p>İşaretlemezseniz silinmez. Onay ekranında kalacak bölümler de yazar.</p></details>
+<details><summary>Programı nereden indirebilirim?</summary><p>İndirilmez. Bu program internete yüklenmeyecektir, sadece Önsel'in hazırladığı flash'larda bulunur.</p></details>
+
+</main></div>
+<footer>Hazırlayan: Önsel Özden</footer>
+</div>
+</body>
+</html>
