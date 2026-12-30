@@ -50,6 +50,7 @@ th{color:var(--mut);font-weight:600}
 code{background:var(--ac2);padding:1px 6px;border-radius:6px;font-size:.92em;overflow-wrap:anywhere}
 details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:11px 18px;margin:8px 0}
 summary{font-weight:600;cursor:pointer}
+.ind{margin:16px 0}.ind a{display:inline-block;background:#0a5cff;color:#fff;text-decoration:none;font-weight:600;padding:10px 24px;border-radius:22px;margin-right:10px}.ind span{color:var(--mut);font-size:.9rem}
 footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 @media (max-width:820px){.w{padding:22px 18px 40px}.iki{display:block}nav{position:static;max-height:none}nav.k{margin:0 0 22px}}
 @media (max-width:600px){h1{font-size:1.6rem}.hd img{width:64px;height:64px}}
@@ -91,7 +92,8 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <p>WinToSel, açık olan Windows'un içinden bilgisayara format atıp Windows 10 veya 11 kurar. Programı açar, Windows'u ve diski seçer, başlatırsınız. Bilgisayar yeniden başlar ve gerisini kendisi yapar, masaüstü hazır gelir.</p>
 <p><b>Bilgisayarın başındayken de uzaktan da kullanılır.</b> Önyüklenebilir USB hazırlamak, açılışta tuş kovalamak, BIOS'tan USB seçmek yok.</p>
 
-<div class="u"><p><b>Test aşamasında.</b> Program henüz deneniyor, bu yüzden indirme bağlantısı yok. Denemeler bitince buraya eklenecek. Bu sayfa programın nasıl çalışmak üzere tasarlandığını anlatır.</p></div>
+<p class="ind"><a href="../indir/wintosel/WinToSel.zip">İndir (.zip)</a> <span>Sürüm 1.23 · Windows 7 SP1 ve üzeri · Kurulum gerektirmez</span></p>
+<div class="u"><p><b>Format, seçtiğiniz bölümdeki her şeyi siler.</b> Önce yedek alın. Program yenidir, Windows 10 ve 11 kurulumu sanal makinede denendi. Bir bilgisayar modelinde ilk kez kullanıyorsanız önce <a href="#dene">Dene</a> düğmesine basın.</p></div>
 
 
 
@@ -331,6 +333,8 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin-top:44px}
 <p>Ayrıntılı kayıt, kurulum dosyalarının durduğu bölümde <code>WinToSel\kurulum.log</code> dosyasındadır.</p>
 
 <h2 id="sorular">Sık sorulanlar</h2>
+<details><summary>İndirirken veya açarken Windows uyarı veriyor, neden?</summary><p>Program dijital imzalı olmadığı için "Windows kişisel bilgisayarınızı korudu" ekranı çıkabilir. Dosyayı bu sayfadan indirdiyseniz <b>Ek bilgi</b>, sonra <b>Yine de çalıştır</b> deyin.</p></details>
+<details><summary>Zip'teki wimlib-LISANS.txt nedir?</summary><p>WinToSel, Windows dosyalarını açmak için açık kaynaklı <a href="https://wimlib.net" target="_blank" rel="noopener">wimlib</a> aracını kullanır. Bu dosya onun lisansıdır, program çalışırken gerekmez. Kaynak kodu wimlib.net adresindedir.</p></details>
 <details><summary>D'deki dosyalarım silinir mi?</summary><p>Hayır. Yalnızca 2. adımda formatlanacak olarak seçtiğiniz bölüm silinir. D'de <code>WinToSel</code> adlı bir klasör açılır, iş bitince o da silinir.</p></details>
 <details><summary>BIOS'a girmek gerekir mi?</summary><p>Hayır. Bilgisayar UEFI ise UEFI, Legacy ise Legacy olarak kurulur.</p></details>
 <details><summary>Güvenli Önyükleme (Secure Boot) kapatılmalı mı?</summary><p>Hayır. Microsoft imzalı açılış dosyaları kullanılır.</p></details>
